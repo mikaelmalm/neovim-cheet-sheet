@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neovim Cheat Sheet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Neovim Cheat Sheet</h1>
+            <p>A quick reference for Normal Mode motions and commands</p>
+        </div>
+        <button id="theme-toggle">Toggle Dark/Light Mode</button>
+    </header>
+
+    <main>
+        <section id="keyboard-section">
+            <div class="keyboard">
+                <!-- Row 1 -->
+                <div class="row">
+                    <div class="key esc">Esc<br><span class="desc">Normal Mode</span></div>
+                    <div class="key">1</div><div class="key">2</div><div class="key">3</div><div class="key">4</div><div class="key">5</div><div class="key">6</div><div class="key">7</div><div class="key">8</div><div class="key">9</div><div class="key">0</div><div class="key">-</div><div class="key">=</div>
+                    <div class="key backspace">Backspace</div>
+                </div>
+                <!-- Row 2 -->
+                <div class="row">
+                    <div class="key tab">Tab</div>
+                    <div class="key split"><div class="upper">Q<br><span class="desc">Ex mode</span></div><div class="lower">q<br><span class="desc">Record Macro</span></div></div>
+                    <div class="key split"><div class="upper">W<br><span class="desc">Next WORD</span></div><div class="lower">w<br><span class="desc">Next word</span></div></div>
+                    <div class="key split"><div class="upper">E<br><span class="desc">End of WORD</span></div><div class="lower">e<br><span class="desc">End of word</span></div></div>
+                    <div class="key split"><div class="upper">R<br><span class="desc">Replace mode</span></div><div class="lower">r<br><span class="desc">Replace char</span></div></div>
+                    <div class="key split"><div class="upper">T<br><span class="desc">Till char back</span></div><div class="lower">t<br><span class="desc">Till char</span></div></div>
+                    <div class="key split"><div class="upper">Y<br><span class="desc">Yank line</span></div><div class="lower">y<br><span class="desc">Yank</span></div></div>
+                    <div class="key split"><div class="upper">U<br><span class="desc">Undo line</span></div><div class="lower">u<br><span class="desc">Undo</span></div></div>
+                    <div class="key split"><div class="upper">I<br><span class="desc">Insert at start</span></div><div class="lower">i<br><span class="desc">Insert before</span></div></div>
+                    <div class="key split"><div class="upper">O<br><span class="desc">Open above</span></div><div class="lower">o<br><span class="desc">Open below</span></div></div>
+                    <div class="key split"><div class="upper">P<br><span class="desc">Paste before</span></div><div class="lower">p<br><span class="desc">Paste after</span></div></div>
+                    <div class="key split"><div class="upper">{<br><span class="desc">Prev para</span></div><div class="lower">[<br><span class="desc">Misc</span></div></div>
+                    <div class="key split"><div class="upper">}<br><span class="desc">Next para</span></div><div class="lower">]<br><span class="desc">Misc</span></div></div>
+                    <div class="key">\</div>
+                </div>
+                <!-- Row 3 -->
+                <div class="row">
+                    <div class="key caps">Caps</div>
+                    <div class="key split"><div class="upper">A<br><span class="desc">Append at end</span></div><div class="lower">a<br><span class="desc">Append after</span></div></div>
+                    <div class="key split"><div class="upper">S<br><span class="desc">Subst line</span></div><div class="lower">s<br><span class="desc">Subst char</span></div></div>
+                    <div class="key split"><div class="upper">D<br><span class="desc">Delete to end</span></div><div class="lower">d<br><span class="desc">Delete</span></div></div>
+                    <div class="key split"><div class="upper">F<br><span class="desc">Find char back</span></div><div class="lower">f<br><span class="desc">Find char</span></div></div>
+                    <div class="key split"><div class="upper">G<br><span class="desc">Go to EOF</span></div><div class="lower">g<br><span class="desc">Extra cmds</span></div></div>
+                    <div class="key split"><div class="upper">H<br><span class="desc">Top of screen</span></div><div class="lower">h<br><span class="desc">Left</span></div></div>
+                    <div class="key split"><div class="upper">J<br><span class="desc">Join lines</span></div><div class="lower">j<br><span class="desc">Down</span></div></div>
+                    <div class="key split"><div class="upper">K<br><span class="desc">Help</span></div><div class="lower">k<br><span class="desc">Up</span></div></div>
+                    <div class="key split"><div class="upper">L<br><span class="desc">Bot of screen</span></div><div class="lower">l<br><span class="desc">Right</span></div></div>
+                    <div class="key">;</div><div class="key">'</div><div class="key enter">Enter</div>
+                </div>
+                <!-- Row 4 -->
+                <div class="row">
+                    <div class="key shift">Shift</div>
+                    <div class="key split"><div class="upper">Z<br><span class="desc">Quit (ZZ/ZQ)</span></div><div class="lower">z<br><span class="desc">Fold/scroll</span></div></div>
+                    <div class="key split"><div class="upper">X<br><span class="desc">Delete back</span></div><div class="lower">x<br><span class="desc">Delete char</span></div></div>
+                    <div class="key split"><div class="upper">C<br><span class="desc">Change to end</span></div><div class="lower">c<br><span class="desc">Change</span></div></div>
+                    <div class="key split"><div class="upper">V<br><span class="desc">Vis Line</span></div><div class="lower">v<br><span class="desc">Visual</span></div></div>
+                    <div class="key split"><div class="upper">B<br><span class="desc">Back WORD</span></div><div class="lower">b<br><span class="desc">Back word</span></div></div>
+                    <div class="key split"><div class="upper">N<br><span class="desc">Prev match</span></div><div class="lower">n<br><span class="desc">Next match</span></div></div>
+                    <div class="key split"><div class="upper">M<br><span class="desc">Mid of screen</span></div><div class="lower">m<br><span class="desc">Set mark</span></div></div>
+                    <div class="key split"><div class="upper"><<br><span class="desc">Un-indent</span></div><div class="lower">,<br><span class="desc">Repeat F/f back</span></div></div>
+                    <div class="key split"><div class="upper">><br><span class="desc">Indent</span></div><div class="lower">.<br><span class="desc">Repeat edit</span></div></div>
+                    <div class="key split"><div class="upper">?<br><span class="desc">Search back</span></div><div class="lower">/<br><span class="desc">Search</span></div></div>
+                    <div class="key shift">Shift</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid-sections">
+            <section class="info-section">
+                <h2>Symbols & Special</h2>
+                <ul>
+                    <li><code>^</code> : Go to start of line (non-blank)</li>
+                    <li><code>$</code> : Go to end of line</li>
+                    <li><code>0</code> : Go to start of line</li>
+                    <li><code>%</code> : Go to matching pair (e.g., brackets)</li>
+                    <li><code>*</code> : Search word under cursor</li>
+                    <li><code>#</code> : Search word under cursor backwards</li>
+                    <li><code>~</code> : Toggle case of character</li>
+                    <li><code>@</code> : Play macro (e.g., <code>@q</code>)</li>
+                </ul>
+            </section>
+
+            <section class="info-section">
+                <h2>CTRL Commands</h2>
+                <ul>
+                    <li><code>Ctrl+d</code> : Scroll half page down</li>
+                    <li><code>Ctrl+u</code> : Scroll half page up</li>
+                    <li><code>Ctrl+f</code> : Scroll full page down</li>
+                    <li><code>Ctrl+b</code> : Scroll full page up</li>
+                    <li><code>Ctrl+w</code> : Window commands (e.g., <code>Ctrl+w h</code> to move left)</li>
+                    <li><code>Ctrl+v</code> : Visual block mode</li>
+                    <li><code>Ctrl+o</code> : Go to older cursor position</li>
+                    <li><code>Ctrl+i</code> : Go to newer cursor position</li>
+                    <li><code>Ctrl+r</code> : Redo</li>
+                </ul>
+            </section>
+
+            <section class="info-section">
+                <h2>Command Line (:)</h2>
+                <ul>
+                    <li><code>:w</code> : Save file</li>
+                    <li><code>:q</code> : Quit</li>
+                    <li><code>:wq</code> / <code>:x</code> : Save and quit</li>
+                    <li><code>:q!</code> : Quit without saving (force)</li>
+                    <li><code>:e &lt;file&gt;</code> : Edit a file</li>
+                    <li><code>:%s/old/new/g</code> : Search and replace globally</li>
+                    <li><code>:sp</code> : Split window horizontally</li>
+                    <li><code>:vsp</code> : Split window vertically</li>
+                </ul>
+            </section>
+
+            <section class="info-section">
+                <h2>General Notes</h2>
+                <ul>
+                    <li><strong>Motions:</strong> Use numbers before motions (e.g., <code>3w</code> to move 3 words).</li>
+                    <li><strong>Operators:</strong> Combine operators with motions (e.g., <code>d3w</code> deletes 3 words, <code>c$</code> changes to end of line).</li>
+                    <li><strong>Text Objects:</strong> Used with operators (e.g., <code>diw</code> deletes inner word, <code>ci"</code> changes inside quotes).</li>
+                    <li><strong>Registers:</strong> Access registers with <code>"</code> (e.g., <code>"ay</code> yanks into register 'a').</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
